@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amenity Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/amenities.css}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="page-header">
+        <div>
+            <p class="breadcrumb">Hotel Management / Configuration</p>
+            <h1>Amenity Management</h1>
+            <p class="subtitle">Manage the amenities available across your hotels.</p>
+        </div>
+    </header>
+
+    <main class="content-card">
+
+        <div class="toolbar">
+            <form class="search-form" th:action="@{/amenities}" method="get">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by ID, name or description..."
+                    th:value="${search}">
+                <input type="hidden" name="page" value="0">
+                <input type="hidden" name="size" th:value="${pageSize}">
+                <button type="submit" class="search-button">Search</button>
+            </form>
+
+            <div class="operation-controls">
+                <span class="operation-label">Operation:</span>
+
+                <label class="radio-option">
+                    <input type="radio" name="operation" value="add">
+                    Add
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="operation" value="edit">
+                    Edit
+                </label>
+
+                <button
+                    type="button"
+                    id="addButton"
+                    class="primary-button"
+                    th:data-url="@{/amenities/new}"
+                    disabled>
+                    + Add Amenity
+                </button>
+            </div>
+        </div>
+
+        <div class="table-heading">
+            <div>
+                <h2>Amenity Records</h2>
+                <p>View and manage all registered amenities.</p>
+            </div>
+
+            <span class="record-count"
+                  th:text="${amenities.totalElements + ' Records'}">
+                0 Records
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>AMENITY ID</th>
+                    <th>NAME</th>
+                    <th>DESCRIPTION</th>
+                    <th>ACTION</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="amenity : ${amenities.content}">
+                    <td class="id-cell"
+                        th:text="${amenity.amenityId}">1</td>
+
+                    <td class="name-cell"
+                        th:text="${amenity.name}">Swimming Pool</td>
+
+                    <td class="description-cell"
+                        th:text="${amenity.description}">Description</td>
+
+                    <td>
+                        <button
+                            type="button"
+                            class="edit-button"
+                            th:data-url="@{/amenities/{id}/edit(id=${amenity.amenityId})}"
+                            disabled>
+                            Edit
+                        </button>
+                    </td>
+                </tr>
+
+                <tr th:if="${amenities.empty}">
+                    <td colspan="4" class="empty-state">
+                        No amenity records found.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-section">
+
+            <div class="page-size-control">
+                <label for="pageSize">Rows per page:</label>
+
+                <form th:action="@{/amenities}" method="get">
+                    <input type="hidden" name="page" value="0">
+                    <input type="hidden" name="search" th:value="${search}">
+
+                    <select id="pageSize" name="size" onchange="this.form.submit()">
+                        <option value="5" th:selected="${pageSize == 5}">5</option>
+                        <option value="10" th:selected="${pageSize == 10}">10</option>
+                        <option value="20" th:selected="${pageSize == 20}">20</option>
+                        <option value="50" th:selected="${pageSize == 50}">50</option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="pagination">
+
+                <a th:if="${!amenities.first}"
+                   th:href="@{/amenities(page=${amenities.number - 1}, size=${pageSize}, search=${search})}"
+                   class="page-link">
+                    Previous
+                </a>
+
+                <span th:if="${amenities.first}" class="page-link disabled">
+                    Previous
+                </span>
+
+                <a th:each="pageNumber : ${#numbers.sequence(0, amenities.totalPages - 1)}"
+                   th:href="@{/amenities(page=${pageNumber}, size=${pageSize}, search=${search})}"
+                   th:text="${pageNumber + 1}"
+                   th:class="${pageNumber == amenities.number ? 'page-link active' : 'page-link'}">
+                </a>
+
+                <a th:if="${!amenities.last}"
+                   th:href="@{/amenities(page=${amenities.number + 1}, size=${pageSize}, search=${search})}"
+                   class="page-link">
+                    Next
+                </a>
+
+                <span th:if="${amenities.last}" class="page-link disabled">
+                    Next
+                </span>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script th:src="@{/js/amenities.js}"></script>
+</body>
+</html>
