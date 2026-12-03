@@ -7,6 +7,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import com.hotelmanagement.dto.AmenityRequest;
+import com.hotelmanagement.dto.AmenityResponse;
 import com.hotelmanagement.entity.Amenity;
 import com.hotelmanagement.repository.AmenityRepository;
 
@@ -19,6 +21,7 @@ public class AmenityService {
         this.amenityRepository = amenityRepository;
     }
 
+    // PAGE 1: Get all amenities with search and pagination
     public Page<Amenity> getAmenities(String search, int page, int size) {
 
         Pageable pageable = PageRequest.of(
@@ -48,5 +51,22 @@ public class AmenityService {
                         searchText,
                         pageable
                 );
+    }
+
+    // PAGE 2: Add a new amenity
+    public AmenityResponse addAmenity(AmenityRequest request) {
+
+        Amenity amenity = new Amenity();
+
+        amenity.setName(request.getName().trim());
+        amenity.setDescription(request.getDescription().trim());
+
+        Amenity savedAmenity = amenityRepository.save(amenity);
+
+        return new AmenityResponse(
+                savedAmenity.getAmenityId(),
+                savedAmenity.getName(),
+                savedAmenity.getDescription()
+        );
     }
 }
