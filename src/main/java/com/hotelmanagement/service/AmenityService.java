@@ -11,6 +11,8 @@ import com.hotelmanagement.dto.AmenityRequest;
 import com.hotelmanagement.dto.AmenityResponse;
 import com.hotelmanagement.entity.Amenity;
 import com.hotelmanagement.repository.AmenityRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AmenityService {
@@ -69,4 +71,43 @@ public class AmenityService {
                 savedAmenity.getDescription()
         );
     }
+
+
+    // Get an existing amenity by ID for editing
+    public AmenityResponse getAmenityById(Integer id) {
+
+        Amenity amenity = amenityRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Amenity not found with ID: " + id
+                ));
+
+        return new AmenityResponse(
+                amenity.getAmenityId(),
+                amenity.getName(),
+                amenity.getDescription()
+        );
+    }
+
+    // Update an existing amenity
+    public AmenityResponse updateAmenity(Integer id, AmenityRequest request) {
+
+        Amenity amenity = amenityRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Amenity not found with ID: " + id
+                ));
+
+        amenity.setName(request.getName().trim());
+        amenity.setDescription(request.getDescription().trim());
+
+        Amenity updatedAmenity = amenityRepository.save(amenity);
+
+        return new AmenityResponse(
+                updatedAmenity.getAmenityId(),
+                updatedAmenity.getName(),
+                updatedAmenity.getDescription()
+        );
+    }
+
 }

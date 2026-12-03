@@ -13,6 +13,10 @@ import com.hotelmanagement.dto.AmenityResponse;
 import com.hotelmanagement.service.AmenityService;
 
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 
 @RestController
 @RequestMapping("/api/amenities")
@@ -35,4 +39,28 @@ public class AmenityRestController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+
+    // Get amenity details for editing
+    @GetMapping("/{id}")
+    public ResponseEntity<AmenityResponse> getAmenityById(
+            @PathVariable Integer id) {
+
+        AmenityResponse response = amenityService.getAmenityById(id);
+
+        return ResponseEntity.ok(response);
+    }
+
+    // Update existing amenity
+    @PutMapping("/{id}")
+    public ResponseEntity<AmenityResponse> updateAmenity(
+            @PathVariable Integer id,
+            @Valid @RequestBody AmenityRequest request) {
+
+        AmenityResponse response =
+                amenityService.updateAmenity(id, request);
+
+        return ResponseEntity.ok(response);
+    }
+
 }
