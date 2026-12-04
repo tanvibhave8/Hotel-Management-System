@@ -1,12 +1,15 @@
 
 package com.hotelmanagement.service;
-
+import java.util.List;
+import java.util.stream.Collectors;
+import com.hotelmanagement.dto.AmenityPageResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import com.hotelmanagement.dto.AmenityPageResponse;
 import com.hotelmanagement.dto.AmenityRequest;
 import com.hotelmanagement.dto.AmenityResponse;
 import com.hotelmanagement.entity.Amenity;
@@ -109,5 +112,30 @@ public class AmenityService {
                 updatedAmenity.getDescription()
         );
     }
+
+
+
+public AmenityPageResponse getUpdatedAmenities(
+        String search, int page, int size) {
+
+    Page<Amenity> amenityPage = getAmenities(search, page, size);
+
+    List<AmenityResponse> records = amenityPage.getContent()
+            .stream()
+            .map(amenity -> new AmenityResponse(
+                    amenity.getAmenityId(),
+                    amenity.getName(),
+                    amenity.getDescription()
+            ))
+            .collect(Collectors.toList());
+
+    return new AmenityPageResponse(
+            amenityPage.getTotalElements(),
+            amenityPage.getNumber(),
+            amenityPage.getSize(),
+            amenityPage.getTotalPages(),
+            records
+    );
+}
 
 }

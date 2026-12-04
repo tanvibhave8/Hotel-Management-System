@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import org.springframework.web.bind.annotation.RequestParam;
+import com.hotelmanagement.dto.AmenityPageResponse;
 
 @RestController
 @RequestMapping("/api/amenities")
@@ -62,5 +64,38 @@ public class AmenityRestController {
 
         return ResponseEntity.ok(response);
     }
+
+
+    // Get latest amenity records for Page 3
+    @GetMapping("/updated")
+    public ResponseEntity<AmenityPageResponse> getUpdatedAmenities(
+            @RequestParam(defaultValue = "") String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        if (page < 0) {
+            page = 0;
+        }
+
+        if (size != 5 && size != 10 && size != 20 && size != 50) {
+            size = 10;
+        }
+
+        AmenityPageResponse response =
+                amenityService.getUpdatedAmenities(search, page, size);
+
+        if (response.getTotalPages() > 0
+                && page >= response.getTotalPages()) {
+
+            page = response.getTotalPages() - 1;
+
+            response = amenityService.getUpdatedAmenities(
+                    search, page, size
+            );
+        }
+
+        return ResponseEntity.ok(response);
+    }
+
 
 }
