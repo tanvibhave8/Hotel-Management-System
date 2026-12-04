@@ -1,12 +1,13 @@
 package com.hotelmanagement.service;
 
 import com.hotelmanagement.entity.Hotel;
+import com.hotelmanagement.dto.HotelResponse;
 import com.hotelmanagement.repository.HotelRepository;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.*;
 
 @Service
 @RequiredArgsConstructor
@@ -14,26 +15,28 @@ public class HotelService {
 
     private final HotelRepository hotelRepository;
 
-    public Page<Hotel> getAllHotels(
-            String keyword,
-            int page,
-            int size) {
+    public Page<HotelResponse> getAllHotels(
+            String keyword, int page, int size) {
 
-        Pageable pageable = PageRequest.of(
-                Math.max(page, 0),
-                size,
-                Sort.by("hotelId").ascending()
-        );
+        Pageable pageable = PageRequest.of(page, size);
 
-        if (keyword == null || keyword.trim().isEmpty()) {
-            return hotelRepository.findAll(pageable);
+        Page<Hotel> hotels;
+
+        if (keyword == null || keyword.isEmpty()) {
+
+            hotels = hotelRepository.findAll(pageable);
+
+        } else {
+
+            hotels = hotelRepository
+                    .findByNameContainingIgnoreCaseOrLocationContainingIgnoreCase(
+                            keyword, keyword, pageable);
         }
 
-        return hotelRepository
-                .findByNameContainingIgnoreCaseOrLocationContainingIgnoreCase(
-                        keyword.trim(),
-                        keyword.trim(),
-                        pageable
-                );
+        return hotels.map(hotel -> new HotelResponse(
+                hotel.getName(),
+                hotel.getLocation(),
+                hotel.getDescription()
+        ));
     }
 }

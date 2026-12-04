@@ -1,5 +1,6 @@
 package com.hotelmanagement.controller;
 
+import com.hotelmanagement.dto.HotelResponse;
 import com.hotelmanagement.entity.Hotel;
 import com.hotelmanagement.service.HotelService;
 
@@ -16,7 +17,7 @@ public class HotelController {
     private final HotelService hotelService;
 
     @GetMapping
-    public Page<Hotel> getAllHotels(
+    public Page<HotelResponse> getAllHotels(
             @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
