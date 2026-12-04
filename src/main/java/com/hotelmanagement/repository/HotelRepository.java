@@ -1,0 +1,19 @@
+package com.hotelmanagement.repository;
+
+import com.hotelmanagement.entity.Hotel;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface HotelRepository extends JpaRepository<Hotel, Integer> {
+
+    List<Hotel> findByRoomTypes_RoomTypeId(Integer roomTypeId);
+
+    List<Hotel> findByHotelNameContainingIgnoreCase(String hotelName);
+
+    List<Hotel> findByLocationContainingIgnoreCase(String location);
+
+    List<Hotel> findByAvailabilityStatus(Boolean status);
+}
