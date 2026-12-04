@@ -1,17 +1,16 @@
+
 package com.hotelmanagement.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
-import com.fasterxml.jackson.annotation.JsonBackReference;
-
-import java.util.HashSet;
-import java.util.Set;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 @Entity
 @Table(name = "Hotel")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Hotel {
 
     @Id
@@ -19,33 +18,15 @@ public class Hotel {
     @Column(name = "hotel_id")
     private Integer hotelId;
 
-    @Column(name = "name")
+    @NotBlank(message = "Hotel name is required")
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "hotel_name")
-    private String hotelName;
-
-    @Column(name = "location")
+    @NotBlank(message = "Location is required")
+    @Column(name = "location", nullable = false)
     private String location;
 
-    @Column(name = "description")
+    @NotBlank(message = "Description is required")
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
-
-    @Column(name = "availability_status")   // 👈 THE FIELD THAT WAS MISSING
-    private Boolean availabilityStatus;
-
-    @ManyToMany
-    @JoinTable(
-            name = "Hotel_Room_Type",
-            joinColumns = @JoinColumn(
-                    name = "hotel_id",
-                    referencedColumnName = "hotel_id"
-            ),
-            inverseJoinColumns = @JoinColumn(
-                    name = "room_type_id",
-                    referencedColumnName = "room_type_id"
-            )
-    )
-    @JsonBackReference
-    private Set<RoomType> roomTypes = new HashSet<>();
 }

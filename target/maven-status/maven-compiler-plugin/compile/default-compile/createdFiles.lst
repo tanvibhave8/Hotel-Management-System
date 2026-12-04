@@ -1,11 +1,7 @@
 com\hotelmanagement\config\SecurityConfig.class
-com\hotelmanagement\entity\RoomType.class
-com\hotelmanagement\repository\RoomTypeRepository.class
-com\hotelmanagement\controller\RoomTypeController.class
 com\hotelmanagement\HotelManagementApplication.class
-com\hotelmanagement\repository\package-info.class
 com\hotelmanagement\repository\HotelRepository.class
-com\hotelmanagement\service\RoomTypeService.class
 com\hotelmanagement\entity\Hotel.class
-com\hotelmanagement\dto\package-info.class
-com\hotelmanagement\controller\package-info.class
+com\hotelmanagement\dto\HotelResponse.class
+com\hotelmanagement\controller\HotelController.class
+com\hotelmanagement\service\HotelService.class
