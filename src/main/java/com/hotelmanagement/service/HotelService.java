@@ -1,6 +1,8 @@
 package com.hotelmanagement.service;
 
+
 import com.hotelmanagement.dto.HotelRequest;
+import com.hotelmanagement.dto.HotelUpdateRequest;
 import com.hotelmanagement.entity.Hotel;
 import com.hotelmanagement.dto.HotelResponse;
 import com.hotelmanagement.repository.HotelRepository;
@@ -50,6 +52,23 @@ public class HotelService {
         hotel.setLocation(request.getLocation());
         hotel.setDescription(request.getDescription());
 
+        return hotelRepository.save(hotel);
+    }
+
+//update hotel
+    public Hotel updateHotel(Integer hotelId, HotelUpdateRequest request) {
+
+        // Find existing hotel
+        Hotel hotel = hotelRepository.findById(hotelId)
+                .orElseThrow(() ->
+                        new RuntimeException("Hotel not found with ID: " + hotelId));
+
+        // Update hotel details
+        hotel.setName(request.getName());
+        hotel.setLocation(request.getLocation());
+        hotel.setDescription(request.getDescription());
+
+        // Save updated hotel
         return hotelRepository.save(hotel);
     }
 }

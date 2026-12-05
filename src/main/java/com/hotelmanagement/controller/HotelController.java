@@ -1,5 +1,5 @@
 package com.hotelmanagement.controller;
-
+import com.hotelmanagement.dto.HotelUpdateRequest;
 import com.hotelmanagement.dto.HotelRequest;
 import com.hotelmanagement.dto.HotelResponse;
 import com.hotelmanagement.entity.Hotel;
@@ -38,4 +38,15 @@ public class HotelController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(savedHotel);
     }
+
+//Update Hotel
+@PutMapping("/{hotelId}")
+public ResponseEntity<Hotel> updateHotel(
+        @PathVariable Integer hotelId,
+        @Valid @RequestBody HotelUpdateRequest request) {
+
+    Hotel updatedHotel = hotelService.updateHotel(hotelId, request);
+
+    return ResponseEntity.ok(updatedHotel);
+}
 }
