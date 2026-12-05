@@ -1,12 +1,16 @@
 package com.hotelmanagement.controller;
 
+import com.hotelmanagement.dto.HotelRequest;
 import com.hotelmanagement.dto.HotelResponse;
 import com.hotelmanagement.entity.Hotel;
 import com.hotelmanagement.service.HotelService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -23,5 +27,15 @@ public class HotelController {
             @RequestParam(defaultValue = "10") int size) {
 
         return hotelService.getAllHotels(keyword, page, size);
+    }
+
+    //add hotel
+    @PostMapping
+    public ResponseEntity<Hotel> addHotel(
+            @Valid @RequestBody HotelRequest request) {
+
+        Hotel savedHotel = hotelService.addHotel(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedHotel);
     }
 }

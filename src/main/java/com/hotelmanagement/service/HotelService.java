@@ -1,5 +1,6 @@
 package com.hotelmanagement.service;
 
+import com.hotelmanagement.dto.HotelRequest;
 import com.hotelmanagement.entity.Hotel;
 import com.hotelmanagement.dto.HotelResponse;
 import com.hotelmanagement.repository.HotelRepository;
@@ -38,5 +39,17 @@ public class HotelService {
                 hotel.getLocation(),
                 hotel.getDescription()
         ));
+    }
+
+//add hotel
+    public Hotel addHotel(HotelRequest request) {
+
+        Hotel hotel = new Hotel();
+
+        hotel.setName(request.getName());
+        hotel.setLocation(request.getLocation());
+        hotel.setDescription(request.getDescription());
+
+        return hotelRepository.save(hotel);
     }
 }
