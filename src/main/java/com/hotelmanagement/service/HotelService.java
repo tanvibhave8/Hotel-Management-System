@@ -104,6 +104,13 @@ public HotelDetailsResponse getHotelDetails(Integer hotelId) {
 }
 
 //seach by hotelid
+    public Hotel searchHotelById(Integer hotelId) {
 
+        return hotelRepository.findById(hotelId)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Hotel not found with ID: " + hotelId
+                        ));
+    }
 
 }

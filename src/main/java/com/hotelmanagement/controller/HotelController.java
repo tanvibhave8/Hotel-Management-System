@@ -63,5 +63,12 @@ public ResponseEntity<Hotel> updateHotel(
     }
 
     //search hotel by id
+    @GetMapping("/search")
+    public ResponseEntity<Hotel> searchHotelById(
+            @RequestParam("hotelId") Integer hotelId) {
 
+        Hotel hotel = hotelService.searchHotelById(hotelId);
+
+        return ResponseEntity.ok(hotel);
+    }
 }
