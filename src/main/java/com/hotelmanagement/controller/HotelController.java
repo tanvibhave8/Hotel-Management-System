@@ -1,4 +1,5 @@
 package com.hotelmanagement.controller;
+import com.hotelmanagement.dto.HotelDetailsResponse;
 import com.hotelmanagement.dto.HotelUpdateRequest;
 import com.hotelmanagement.dto.HotelRequest;
 import com.hotelmanagement.dto.HotelResponse;
@@ -49,4 +50,18 @@ public ResponseEntity<Hotel> updateHotel(
 
     return ResponseEntity.ok(updatedHotel);
 }
+
+//display aminity
+    @GetMapping("/{hotelId}")
+    public ResponseEntity<HotelDetailsResponse> getHotelDetails(
+            @PathVariable Integer hotelId) {
+
+        HotelDetailsResponse response =
+                hotelService.getHotelDetails(hotelId);
+
+        return ResponseEntity.ok(response);
+    }
+
+    //search hotel by id
+
 }
