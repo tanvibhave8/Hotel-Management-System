@@ -1,6 +1,7 @@
 
 package com.hotelmanagement.controller;
 
+import com.hotelmanagement.dto.ReservationHistoryResponse;
 import com.hotelmanagement.entity.Reservation;
 import com.hotelmanagement.service.ReservationService;
 import org.springframework.web.bind.annotation.*;
@@ -56,9 +57,9 @@ public class ReservationController {
         return reservationService.getReservationsByGuestEmail(guestEmail);
     }
 
-    // 6. Get reservations by room
+    // 6. Get reservations by room (without displaying roomId)
     @GetMapping("/room/{roomId}")
-    public List<Reservation> getReservationsByRoom(
+    public List<ReservationHistoryResponse> getReservationsByRoom(
             @PathVariable Integer roomId) {
         return reservationService.getReservationsByRoomId(roomId);
     }
@@ -84,4 +85,3 @@ public class ReservationController {
         return "Reservation cancelled successfully";
     }
 }
-

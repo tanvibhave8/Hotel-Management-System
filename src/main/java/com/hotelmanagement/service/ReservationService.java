@@ -1,6 +1,7 @@
 
 package com.hotelmanagement.service;
 
+import com.hotelmanagement.dto.ReservationHistoryResponse;
 import com.hotelmanagement.entity.Reservation;
 import com.hotelmanagement.entity.Room;
 import com.hotelmanagement.entity.RoomType;
@@ -51,9 +52,22 @@ public class ReservationService {
         return reservationRepository.findByGuestEmail(guestEmail);
     }
 
-    // 4. Get reservations by room ID
-    public List<Reservation> getReservationsByRoomId(Integer roomId) {
-        return reservationRepository.findByRoomId(roomId);
+    // 4. Get reservations by room ID without displaying Room ID
+    public List<ReservationHistoryResponse> getReservationsByRoomId(Integer roomId) {
+
+        List<Reservation> reservations =
+                reservationRepository.findByRoomId(roomId);
+
+        return reservations.stream()
+                .map(reservation -> new ReservationHistoryResponse(
+                        reservation.getReservationId(),
+                        reservation.getGuestName(),
+                        reservation.getGuestEmail(),
+                        reservation.getGuestPhone(),
+                        reservation.getCheckInDate(),
+                        reservation.getCheckOutDate()
+                ))
+                .toList();
     }
 
     // 5. Create a reservation
