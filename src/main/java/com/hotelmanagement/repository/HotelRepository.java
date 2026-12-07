@@ -7,13 +7,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface HotelRepository extends JpaRepository<Hotel, Integer> {
 
-    // Search hotels by name OR location
-    Page<Hotel> findByNameContainingIgnoreCaseOrLocationContainingIgnoreCase(
-            String name,
-            String location,
-            Pageable pageable
-    );
+    // Search by hotel name
+    List<Hotel> findByNameContainingIgnoreCase(String name);
+
+    // Search by hotel location
+    List<Hotel> findByLocationContainingIgnoreCase(String location);
 }
