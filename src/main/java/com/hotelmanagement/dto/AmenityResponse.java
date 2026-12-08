@@ -1,9 +1,10 @@
+
 package com.hotelmanagement.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @Getter
 @Setter
@@ -11,6 +12,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class AmenityResponse {
 
+    private Integer amenityId;
     private String name;
     private String description;
 }
