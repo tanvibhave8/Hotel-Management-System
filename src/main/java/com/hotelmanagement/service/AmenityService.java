@@ -10,38 +10,43 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.hotelmanagement.dto.AmenityPageResponse;
 import com.hotelmanagement.dto.AmenityRequest;
 import com.hotelmanagement.dto.AmenityResponse;
-import com.hotelmanagement.dto.HotelResponse;
-
 import com.hotelmanagement.entity.Amenity;
-import com.hotelmanagement.entity.Hotel;
-import com.hotelmanagement.entity.HotelAmenity;
-
 import com.hotelmanagement.repository.AmenityRepository;
-import com.hotelmanagement.repository.HotelAmenityRepository;
 
 @Service
 public class AmenityService {
 
     private final AmenityRepository amenityRepository;
-    private final HotelAmenityRepository hotelAmenityRepository;
 
-    public AmenityService(
-            AmenityRepository amenityRepository,
-            HotelAmenityRepository hotelAmenityRepository) {
+    private static final List<Integer> ALLOWED_PAGE_SIZES =
+            List.of(5, 10, 20, 50);
 
+    public AmenityService(AmenityRepository amenityRepository) {
         this.amenityRepository = amenityRepository;
-        this.hotelAmenityRepository = hotelAmenityRepository;
     }
 
-    // PAGE 1: Get all amenities with search and pagination
+    // GET: Get all amenities with search and pagination
     public Page<Amenity> getAmenities(
             String search, int page, int size) {
+
+        if (page < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Page number cannot be negative"
+            );
+        }
+
+        if (!ALLOWED_PAGE_SIZES.contains(size)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Page size must be 5, 10, 20 or 50"
+            );
+        }
 
         Pageable pageable = PageRequest.of(
                 page,
@@ -55,24 +60,15 @@ public class AmenityService {
 
         String searchText = search.trim();
 
-        Integer amenityId = null;
-
-        try {
-            amenityId = Integer.parseInt(searchText);
-        } catch (NumberFormatException exception) {
-            // Search text is not a numeric Amenity ID.
-        }
-
         return amenityRepository
-                .findByAmenityIdOrNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
-                        amenityId,
+                .findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
                         searchText,
                         searchText,
                         pageable
                 );
     }
 
-    // PAGE 2: Add a new amenity
+    // POST: Add a new amenity
     public AmenityResponse addAmenity(AmenityRequest request) {
 
         Amenity amenity = new Amenity();
@@ -82,30 +78,10 @@ public class AmenityService {
 
         Amenity savedAmenity = amenityRepository.save(amenity);
 
-        return new AmenityResponse(
-                savedAmenity.getAmenityId(),
-                savedAmenity.getName(),
-                savedAmenity.getDescription()
-        );
+        return convertToResponse(savedAmenity);
     }
 
-    // Get an existing amenity by ID for editing
-    public AmenityResponse getAmenityById(Integer id) {
-
-        Amenity amenity = amenityRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Amenity not found with ID: " + id
-                ));
-
-        return new AmenityResponse(
-                amenity.getAmenityId(),
-                amenity.getName(),
-                amenity.getDescription()
-        );
-    }
-
-    // Update an existing amenity
+    // PUT: Update an existing amenity
     public AmenityResponse updateAmenity(
             Integer id, AmenityRequest request) {
 
@@ -120,28 +96,21 @@ public class AmenityService {
 
         Amenity updatedAmenity = amenityRepository.save(amenity);
 
-        return new AmenityResponse(
-                updatedAmenity.getAmenityId(),
-                updatedAmenity.getName(),
-                updatedAmenity.getDescription()
-        );
+        return convertToResponse(updatedAmenity);
     }
 
-    // PAGE 3: Get updated amenities with pagination and search
+    // GET: Get amenities with search and pagination response
     public AmenityPageResponse getUpdatedAmenities(
             String search, int page, int size) {
 
         Page<Amenity> amenityPage =
                 getAmenities(search, page, size);
 
-        List<AmenityResponse> records = amenityPage.getContent()
-                .stream()
-                .map(amenity -> new AmenityResponse(
-                        amenity.getAmenityId(),
-                        amenity.getName(),
-                        amenity.getDescription()
-                ))
-                .collect(Collectors.toList());
+        List<AmenityResponse> records =
+                amenityPage.getContent()
+                        .stream()
+                        .map(this::convertToResponse)
+                        .collect(Collectors.toList());
 
         return new AmenityPageResponse(
                 amenityPage.getTotalElements(),
@@ -152,37 +121,13 @@ public class AmenityService {
         );
     }
 
-    // PAGE 4: Get hotels associated with a particular amenity
-    @Transactional(readOnly = true)
-    public List<HotelResponse> getHotelsByAmenityId(
-            Integer amenityId) {
+    // Convert Amenity Entity into Response DTO
+    private AmenityResponse convertToResponse(Amenity amenity) {
 
-        // Check whether the amenity exists
-        if (!amenityRepository.existsById(amenityId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Amenity not found with ID: " + amenityId
-            );
-        }
-
-        // Fetch associated HotelAmenity records
-        List<HotelAmenity> hotelAmenities =
-                hotelAmenityRepository
-                        .findByAmenity_AmenityId(amenityId);
-
-        // Convert associated hotels into DTOs
-        return hotelAmenities.stream()
-                .map(hotelAmenity -> {
-                    Hotel hotel = hotelAmenity.getHotel();
-
-                    return new HotelResponse(
-                            hotel.getHotelId(),
-                            hotel.getName(),
-                            hotel.getLocation(),
-                            hotel.getDescription()
-                    );
-                })
-                .collect(Collectors.toList());
+        return new AmenityResponse(
+                amenity.getAmenityId(),
+                amenity.getName(),
+                amenity.getDescription()
+        );
     }
-
 }
