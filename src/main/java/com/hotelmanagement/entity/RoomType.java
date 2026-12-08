@@ -1,4 +1,3 @@
-
 package com.hotelmanagement.entity;
 
 import jakarta.persistence.*;
@@ -18,6 +17,7 @@ public class RoomType {
     @Column(name = "type_name")
     private String typeName;
 
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
     @Column(name = "max_occupancy")

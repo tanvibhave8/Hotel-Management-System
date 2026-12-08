@@ -1,18 +1,30 @@
 package com.hotelmanagement.repository;
 
 import com.hotelmanagement.entity.RoomType;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Repository
 public interface RoomTypeRepository extends JpaRepository<RoomType, Integer> {
 
-    List<RoomType> findByTypeNameContainingIgnoreCase(String typeName);
+    Page<RoomType> findByTypeNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
+            String typeName,
+            String description,
+            Pageable pageable
+    );
 
-    List<RoomType> findByPricePerNightLessThanEqual(BigDecimal price);
+    Page<RoomType> findByPricePerNightLessThanEqual(
+            BigDecimal price,
+            Pageable pageable
+    );
 
-    List<RoomType> findByMaxOccupancyGreaterThanEqual(Integer occupancy);
+    Page<RoomType> findByMaxOccupancyGreaterThanEqual(
+            Integer occupancy,
+            Pageable pageable
+    );
 }

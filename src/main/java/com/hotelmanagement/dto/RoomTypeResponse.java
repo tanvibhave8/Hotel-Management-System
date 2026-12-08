@@ -1,11 +1,22 @@
+//package com.hotelmanagement.dto;
+//
+//public class RoomTypeResponse {
+//}
 package com.hotelmanagement.dto;
 
-import lombok.Data;
 import java.math.BigDecimal;
 
-@Data
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class RoomTypeResponse {
-//    private Integer roomTypeId;
+
     private String typeName;
     private String description;
     private Integer maxOccupancy;
