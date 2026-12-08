@@ -1,1 +1,0 @@
-package com.hotelmanagement.common;
