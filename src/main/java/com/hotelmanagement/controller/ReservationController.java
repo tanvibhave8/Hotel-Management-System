@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import com.hotelmanagement.dto.*;
+import com.hotelmanagement.entity.Review;
+import org.springframework.data.domain.Page;
+import org.springframework.http.*;
 
 @RestController
 @RequestMapping("/api/reservations")
@@ -23,8 +27,8 @@ public class ReservationController {
 
     // 1. Get all reservations
     @GetMapping
-    public List<Reservation> getAllReservations() {
-        return reservationService.getAllReservations();
+    public Page<Reservation> getAllReservations(@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="10") int size,@RequestParam(required=false) String keyword) {
+        return reservationService.getPaginatedReservations(page,size,keyword);
     }
 
     // 2. Get reservation by ID
@@ -84,4 +88,46 @@ public class ReservationController {
         reservationService.cancelReservation(reservationId);
         return "Reservation cancelled successfully";
     }
+    // OPEN ADD POP-UP / PAGE: Fetches rooms for the dropdown
+    @GetMapping("/add-form")
+    public ResponseEntity<ReservationFormDTO> getAddForm() {
+        return ResponseEntity.ok(reservationService.getAddFormData());
+    }
+
+    // SUBMIT ADD POP-UP / PAGE: Saves new reservation
+    @PostMapping("/add")
+    public ResponseEntity<Reservation> addReservation(@RequestBody ReservationRequestDTO requestDTO) {
+        Reservation saved = reservationService.createReservation(requestDTO);
+        return new ResponseEntity<>(saved, HttpStatus.CREATED);
+    }
+
+    // OPEN EDIT POP-UP / PAGE: Fetches existing reservation + rooms for dropdown
+    @GetMapping("/edit-form/{id}")
+    public ResponseEntity<ReservationFormDTO> getEditForm(@PathVariable Integer id) {
+        return ResponseEntity.ok(reservationService.getEditFormData(id));
+    }
+
+    // SUBMIT EDIT POP-UP / PAGE: Updates existing reservation
+    @PostMapping("/update/{id}")
+    public ResponseEntity<Reservation> updateReservation(
+            @PathVariable Integer id,
+            @RequestBody ReservationRequestDTO requestDTO) {
+        return ResponseEntity.ok(reservationService.updateReservation(id, requestDTO));
+    }
+
+    // PAGE 2: Reservation summary + linked Review records
+    @GetMapping("/{id}/details")
+    public ResponseEntity<ReservationDetailsDTO> getReservationDetails(@PathVariable Integer id) {
+        return ResponseEntity.ok(reservationService.getReservationWithReviews(id));
+    }
+
+    // PAGE 2 ACTION: Add a new Review for Reservation {id}
+    @PostMapping("/{id}/reviews")
+    public ResponseEntity<Review> addReview(
+            @PathVariable Integer id,
+            @RequestBody ReviewRequestDTO requestDTO) {
+        Review savedReview = reservationService.addReviewToReservation(id, requestDTO);
+        return new ResponseEntity<>(savedReview, HttpStatus.CREATED);
+    }
+
 }

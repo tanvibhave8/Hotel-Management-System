@@ -5,6 +5,7 @@ import com.hotelmanagement.entity.Reservation;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
+import org.springframework.data.domain.*;
 import java.time.LocalDate;
 
 public interface ReservationRepository
@@ -19,4 +20,5 @@ public interface ReservationRepository
             LocalDate checkOutDate,
             LocalDate checkInDate
     );
+    Page<Reservation> findByGuestNameContainingIgnoreCaseOrGuestEmailContainingIgnoreCase(String name,String email,Pageable pageable);
 }

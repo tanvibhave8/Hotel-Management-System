@@ -17,6 +17,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import com.hotelmanagement.dto.*;
+import com.hotelmanagement.entity.Review;
+import com.hotelmanagement.repository.ReviewRepository;
+import org.springframework.data.domain.*;
 
 @Service
 public class ReservationService {
@@ -24,15 +28,17 @@ public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final RoomRepository roomRepository;
     private final RoomTypeRepository roomTypeRepository;
+    private final ReviewRepository reviewRepository;
 
     public ReservationService(
             ReservationRepository reservationRepository,
             RoomRepository roomRepository,
-            RoomTypeRepository roomTypeRepository) {
+            RoomTypeRepository roomTypeRepository, ReviewRepository reviewRepository) {
 
         this.reservationRepository = reservationRepository;
         this.roomRepository = roomRepository;
         this.roomTypeRepository = roomTypeRepository;
+        this.reviewRepository = reviewRepository;
     }
 
     // 1. Get all reservations
@@ -185,7 +191,10 @@ public class ReservationService {
                     HttpStatus.BAD_REQUEST, "Invalid booking dates");
         }
 
-        Integer roomId = existing.getRoomId();
+        Integer roomId = updatedReservation.getRoomId() == null ? existing.getRoomId() : updatedReservation.getRoomId();
+        Room room = roomRepository.findById(roomId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Room not found"));
+        if (!roomId.equals(existing.getRoomId()) && !Boolean.TRUE.equals(room.getIsAvailable())) throw new ResponseStatusException(HttpStatus.CONFLICT,"Room unavailable");
+        existing.setRoomId(roomId);
 
         List<Reservation> overlappingReservations =
                 reservationRepository
@@ -214,6 +223,58 @@ public class ReservationService {
     // 8. Cancel reservation
     public void cancelReservation(Integer reservationId) {
         Reservation reservation = getReservationById(reservationId);
+        if (!reviewRepository.findByReservation_ReservationId(reservationId).isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Reservation has linked reviews");
+        }
         reservationRepository.delete(reservation);
     }
+    public Page<Reservation> getPaginatedReservations(int page,int size,String keyword) {
+        PageRequest pageable = PageRequest.of(Math.max(0,page),Math.max(1,Math.min(100,size)),Sort.by("reservationId"));
+        return keyword == null || keyword.isBlank() ? reservationRepository.findAll(pageable) : reservationRepository.findByGuestNameContainingIgnoreCaseOrGuestEmailContainingIgnoreCase(keyword,keyword,pageable);
+    }
+    private Reservation fromDto(ReservationRequestDTO dto) {
+        Reservation r = new Reservation();
+        r.setGuestName(dto.getGuestName()); r.setGuestEmail(dto.getGuestEmail()); r.setGuestPhone(dto.getGuestPhone());
+        r.setCheckInDate(dto.getCheckInDate()); r.setCheckOutDate(dto.getCheckOutDate()); r.setRoomId(dto.getRoomId()); return r;
+    }
+    public Reservation createReservation(ReservationRequestDTO dto) { return createReservation(fromDto(dto)); }
+    public Reservation updateReservation(Integer id,ReservationRequestDTO dto) { return updateReservation(id,fromDto(dto)); }
+    // 4. Fetch reservation + linked reviews for Page 2
+    public ReservationDetailsDTO getReservationWithReviews(Integer id) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Reservation not found with ID: " + id));
+        List<Review> reviews = reviewRepository.findByReservation_ReservationId(id);
+
+        return new ReservationDetailsDTO(reservation, reviews);
+    }
+
+    // Loads Room list when opening the "Add New" pop-up/page
+    public ReservationFormDTO getAddFormData() {
+        List<Room> rooms = roomRepository.findAll();
+        return new ReservationFormDTO(null, rooms);
+    }
+
+    // Loads existing Reservation + Room list when opening the "Edit" pop-up/page
+    public ReservationFormDTO getEditFormData(Integer id) {
+        Reservation existing = reservationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Reservation not found with ID: " + id));
+        List<Room> rooms = roomRepository.findAll();
+        return new ReservationFormDTO(existing, rooms);
+    }
+
+    // 5. Add a new Review for a specific Reservation
+    public Review addReviewToReservation(Integer reservationId, ReviewRequestDTO dto) {
+        Reservation reservation = reservationRepository.findById(reservationId)
+                .orElseThrow(() -> new RuntimeException("Reservation not found with ID: " + reservationId));
+
+        if (dto.getRating() == null || dto.getRating() < 1 || dto.getRating() > 5) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rating must be between 1 and 5");
+        Review review = new Review();
+        review.setReservation(reservation);
+        review.setRating(dto.getRating());
+        review.setComment(dto.getComment());
+        review.setReviewDate(dto.getReviewDate() != null ? dto.getReviewDate() : java.time.LocalDate.now());
+
+        return reviewRepository.save(review);
+    }
+
 }
