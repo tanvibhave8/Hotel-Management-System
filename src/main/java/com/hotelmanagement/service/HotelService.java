@@ -1,11 +1,11 @@
+
 package com.hotelmanagement.service;
 
-import com.hotelmanagement.dto.*;
+import com.hotelmanagement.dto.HotelRequest;
+import com.hotelmanagement.dto.HotelResponse;
+import com.hotelmanagement.dto.HotelUpdateRequest;
 import com.hotelmanagement.entity.Hotel;
-import com.hotelmanagement.entity.HotelAmenity;
-
 import com.hotelmanagement.repository.HotelRepository;
-import com.hotelmanagement.repository.HotelAmenityRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -14,71 +14,55 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class HotelService {
 
     private final HotelRepository hotelRepository;
-    private final HotelAmenityRepository hotelAmenityRepository;
 
-    // 1. Display hotels with pagination
-    public Page<HotelResponse> getAllHotels(int page, int size) {
+    // 1. Display all hotels with pagination and search
+    public Page<HotelResponse> getAllHotels(
+            String keyword, int page, int size) {
+
+        if (page < 0) {
+            page = 0;
+        }
+
+        if (size <= 0) {
+            size = 10;
+        }
 
         Pageable pageable = PageRequest.of(
-                Math.max(page, 0),
-                Math.max(1, Math.min(size, 100)),
+                page,
+                size,
                 Sort.by("hotelId").ascending()
         );
 
-        return hotelRepository.findAll(pageable)
-                .map(this::convertToHotelResponse);
-    }
+        Page<Hotel> hotels;
 
-    // 2. Search hotel by name
-    public List<HotelResponse> searchByName(String name) {
+        if (keyword == null || keyword.trim().isEmpty()) {
 
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Hotel name is required");
+            hotels = hotelRepository.findAll(pageable);
+
+        } else {
+
+            hotels = hotelRepository
+                    .findByNameContainingIgnoreCaseOrLocationContainingIgnoreCase(
+                            keyword.trim(),
+                            keyword.trim(),
+                            pageable
+                    );
         }
 
-        return hotelRepository
-                .findByNameContainingIgnoreCase(name.trim())
-                .stream()
-                .map(this::convertToHotelResponse)
-                .toList();
+        return hotels.map(hotel -> new HotelResponse(
+                hotel.getName(),
+                hotel.getLocation(),
+                hotel.getDescription()
+        ));
     }
 
-    // 3. Search hotel by location
-    public List<HotelResponse> searchByLocation(String location) {
-
-        if (location == null || location.isBlank()) {
-            throw new IllegalArgumentException("Location is required");
-        }
-
-        return hotelRepository
-                .findByLocationContainingIgnoreCase(location.trim())
-                .stream()
-                .map(this::convertToHotelResponse)
-                .toList();
-    }
-
-    // 4. Search hotel by ID
-    public HotelResponse searchById(Integer hotelId) {
-
-        Hotel hotel = hotelRepository.findById(hotelId)
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
-                                "Hotel not found with ID: " + hotelId
-                        ));
-
-        return convertToHotelResponse(hotel);
-    }
-
-    // 5. Add hotel
-    public Hotel addHotel(HotelRequest request) {
+    // 2. Add hotel
+    public HotelResponse addHotel(HotelRequest request) {
 
         Hotel hotel = new Hotel();
 
@@ -86,59 +70,51 @@ public class HotelService {
         hotel.setLocation(request.getLocation());
         hotel.setDescription(request.getDescription());
 
-        return hotelRepository.save(hotel);
+        Hotel savedHotel = hotelRepository.save(hotel);
+
+        return convertToResponse(savedHotel);
     }
 
-    // 6. Update hotel
-    public Hotel updateHotel(Integer hotelId, HotelRequest request) {
+    // 3. Update hotel
+    public HotelResponse updateHotel(
+            Integer hotelId,
+            HotelUpdateRequest request) {
 
-        Hotel hotel = hotelRepository.findById(hotelId)
+        Hotel hotel = hotelRepository.findByHotelId(hotelId)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
-                                "Hotel not found"
-                        ));
+                                "Hotel not found with ID: " + hotelId
+                        )
+                );
 
         hotel.setName(request.getName());
         hotel.setLocation(request.getLocation());
         hotel.setDescription(request.getDescription());
 
-        return hotelRepository.save(hotel);
+        Hotel updatedHotel = hotelRepository.save(hotel);
+
+        return convertToResponse(updatedHotel);
     }
 
-    // 7. Display hotel details and amenities
-    public HotelDetailsResponse getHotelDetails(Integer hotelId) {
+    // 4. Search hotel by ID
+    public HotelResponse searchHotelById(Integer hotelId) {
 
-        Hotel hotel = hotelRepository.findById(hotelId)
+        Hotel hotel = hotelRepository.findByHotelId(hotelId)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
-                                "Hotel not found"
-                        ));
+                                "Hotel not found with ID: " + hotelId
+                        )
+                );
 
-        List<HotelAmenity> hotelAmenities =
-                hotelAmenityRepository.findByHotelId(hotelId);
-
-        List<AmenityResponse> amenities = hotelAmenities.stream()
-                .map(ha -> new AmenityResponse(
-                        ha.getAmenity().getName(),
-                        ha.getAmenity().getDescription()
-                ))
-                .toList();
-
-        return new HotelDetailsResponse(
-                hotel.getName(),
-                hotel.getLocation(),
-                hotel.getDescription(),
-                amenities
-        );
+        return convertToResponse(hotel);
     }
 
-    // Convert entity into list response
-    private HotelResponse convertToHotelResponse(Hotel hotel) {
+    // Convert Hotel entity to HotelResponse
+    private HotelResponse convertToResponse(Hotel hotel) {
 
         return new HotelResponse(
-                hotel.getHotelId(),
                 hotel.getName(),
                 hotel.getLocation(),
                 hotel.getDescription()

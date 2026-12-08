@@ -1,7 +1,9 @@
+
 package com.hotelmanagement.controller;
 
-import com.hotelmanagement.dto.*;
-import com.hotelmanagement.entity.Hotel;
+import com.hotelmanagement.dto.HotelRequest;
+import com.hotelmanagement.dto.HotelResponse;
+import com.hotelmanagement.dto.HotelUpdateRequest;
 import com.hotelmanagement.service.HotelService;
 
 import jakarta.validation.Valid;
@@ -12,8 +14,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/hotels")
 @RequiredArgsConstructor
@@ -21,72 +21,47 @@ public class HotelController {
 
     private final HotelService hotelService;
 
-    // 1. Hotel list with pagination
+    // 1. Display all hotels with pagination and search
     @GetMapping
     public Page<HotelResponse> getAllHotels(
+            @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
-        return hotelService.getAllHotels(page, size);
+        return hotelService.getAllHotels(keyword, page, size);
     }
 
-    // 2. Search hotel by ID
-    @GetMapping("/search/id/{hotelId}")
-    public ResponseEntity<HotelResponse> searchById(
-            @PathVariable Integer hotelId) {
-
-        return ResponseEntity.ok(
-                hotelService.searchById(hotelId)
-        );
-    }
-
-    // 3. Search hotel by name
-    @GetMapping("/search/name")
-    public ResponseEntity<List<HotelResponse>> searchByName(
-            @RequestParam String name) {
-
-        return ResponseEntity.ok(
-                hotelService.searchByName(name)
-        );
-    }
-
-    // 4. Search hotel by location
-    @GetMapping("/search/location")
-    public ResponseEntity<List<HotelResponse>> searchByLocation(
-            @RequestParam String location) {
-
-        return ResponseEntity.ok(
-                hotelService.searchByLocation(location)
-        );
-    }
-
-    // 5. Add hotel
+    // 2. Add hotel
     @PostMapping
-    public ResponseEntity<Hotel> addHotel(
+    public ResponseEntity<HotelResponse> addHotel(
             @Valid @RequestBody HotelRequest request) {
+
+        HotelResponse savedHotel = hotelService.addHotel(request);
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(hotelService.addHotel(request));
+                .body(savedHotel);
     }
 
-    // 6. Update hotel
+    // 3. Update hotel
     @PutMapping("/{hotelId}")
-    public ResponseEntity<Hotel> updateHotel(
+    public ResponseEntity<HotelResponse> updateHotel(
             @PathVariable Integer hotelId,
-            @Valid @RequestBody HotelRequest request) {
+            @Valid @RequestBody HotelUpdateRequest request) {
 
-        return ResponseEntity.ok(
-                hotelService.updateHotel(hotelId, request)
-        );
+        HotelResponse updatedHotel =
+                hotelService.updateHotel(hotelId, request);
+
+        return ResponseEntity.ok(updatedHotel);
     }
 
-    // 7. View hotel details and amenities
-    @GetMapping("/{hotelId}")
-    public ResponseEntity<HotelDetailsResponse> getHotelDetails(
-            @PathVariable Integer hotelId) {
+    // 4. Search hotel by ID
+    @GetMapping("/search")
+    public ResponseEntity<HotelResponse> searchHotelById(
+            @RequestParam Integer hotelId) {
 
-        return ResponseEntity.ok(
-                hotelService.getHotelDetails(hotelId)
-        );
+        HotelResponse hotel =
+                hotelService.searchHotelById(hotelId);
+
+        return ResponseEntity.ok(hotel);
     }
 }
