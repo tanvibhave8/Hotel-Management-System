@@ -1,15 +1,16 @@
+
 package com.hotelmanagement.controller;
 
-import com.hotelmanagement.entity.Hotel;
 import com.hotelmanagement.entity.RoomType;
+import com.hotelmanagement.dto.RoomTypeResponse;
 import com.hotelmanagement.service.RoomTypeService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Set;
 
 @RestController
 @RequestMapping("/api/room-types")
@@ -19,40 +20,61 @@ public class RoomTypeController {
     @Autowired
     private RoomTypeService roomTypeService;
 
+    // Get all room types
     @GetMapping
-    public ResponseEntity<List<RoomType>> getAllRoomTypes() {
-        return ResponseEntity.ok(roomTypeService.getAllRoomTypes());
+    public ResponseEntity<List<RoomTypeResponse>> getAllRoomTypes() {
+
+        List<RoomTypeResponse> response =
+                roomTypeService.getAllRoomTypes()
+                        .stream()
+                        .map(roomType -> {
+                            RoomTypeResponse dto = new RoomTypeResponse();
+//                            dto.setRoomTypeId(roomType.getRoomTypeId());
+
+                            dto.setTypeName(roomType.getTypeName());
+                            dto.setDescription(roomType.getDescription());
+                            dto.setMaxOccupancy(roomType.getMaxOccupancy());
+                            dto.setPricePerNight(roomType.getPricePerNight());
+
+                            return dto;
+                        })
+                        .toList();
+
+        return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<RoomType> getRoomTypeById(@PathVariable Integer id) {
-        return ResponseEntity.ok(roomTypeService.getRoomTypeById(id));
-    }
+    // Add room type
+    @PostMapping("/add")
+    public ResponseEntity<RoomTypeResponse> createRoomType(
+            @RequestBody RoomType roomType) {
 
-    @PostMapping
-    public ResponseEntity<RoomType> createRoomType(@RequestBody RoomType roomType) {
         RoomType saved = roomTypeService.saveRoomType(roomType);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+
+        RoomTypeResponse dto = new RoomTypeResponse();
+
+        dto.setTypeName(saved.getTypeName());
+        dto.setDescription(saved.getDescription());
+        dto.setMaxOccupancy(saved.getMaxOccupancy());
+        dto.setPricePerNight(saved.getPricePerNight());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
 
+    // Update room type
     @PutMapping("/{id}")
-    public ResponseEntity<RoomType> updateRoomType(
+    public ResponseEntity<RoomTypeResponse> updateRoomType(
             @PathVariable Integer id,
             @RequestBody RoomType roomType) {
+
         RoomType updated = roomTypeService.updateRoomType(id, roomType);
-        return ResponseEntity.ok(updated);
-    }
 
-    @PostMapping("/{roomTypeId}/hotels/{hotelId}")
-    public ResponseEntity<RoomType> addHotelToRoomType(
-            @PathVariable Integer roomTypeId,
-            @PathVariable Integer hotelId) {
-        RoomType updated = roomTypeService.addHotelToRoomType(roomTypeId, hotelId);
-        return ResponseEntity.ok(updated);
-    }
+        RoomTypeResponse dto = new RoomTypeResponse();
 
-    @GetMapping("/{id}/hotels")
-    public ResponseEntity<Set<Hotel>> getHotelsByRoomTypeId(@PathVariable Integer id) {
-        return ResponseEntity.ok(roomTypeService.getHotelsByRoomTypeId(id));
+        dto.setTypeName(updated.getTypeName());
+        dto.setDescription(updated.getDescription());
+        dto.setMaxOccupancy(updated.getMaxOccupancy());
+        dto.setPricePerNight(updated.getPricePerNight());
+
+        return ResponseEntity.ok(dto);
     }
 }

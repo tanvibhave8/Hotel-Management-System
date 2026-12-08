@@ -2,15 +2,13 @@
 package com.hotelmanagement.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "Hotel")
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public class Hotel {
 
     @Id
@@ -18,15 +16,12 @@ public class Hotel {
     @Column(name = "hotel_id")
     private Integer hotelId;
 
-    @NotBlank(message = "Hotel name is required")
-    @Column(name = "name", nullable = false)
+    @Column(name = "name")
     private String name;
 
-    @NotBlank(message = "Location is required")
-    @Column(name = "location", nullable = false)
+    @Column(name = "location")
     private String location;
 
-    @NotBlank(message = "Description is required")
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 }
