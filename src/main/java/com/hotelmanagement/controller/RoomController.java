@@ -23,23 +23,24 @@ public class RoomController {
 
     // 1. Get all rooms
     @GetMapping
-    public List<Room> getAllRooms() {
+    public List<RoomResponse> getAllRooms() {
         return roomService.getAllRooms();
     }
 
     // 2. Search room by ID
     @GetMapping("/{roomId}")
-    public RoomResponse getRoomById(@PathVariable Integer roomId) {
+    public RoomResponse getRoomById(
+            @PathVariable Integer roomId) {
         return roomService.getRoomById(roomId);
     }
 
     // 3. Add new room
     @PostMapping
-    public Room addRoom(@RequestBody Room room) {
+    public RoomResponse addRoom(@RequestBody Room room) {
         return roomService.addRoom(room);
     }
 
-    // 4. Update room without displaying Room ID
+    // 4. Update room
     @PutMapping("/{roomId}")
     public RoomResponse updateRoom(
             @PathVariable Integer roomId,
@@ -49,21 +50,21 @@ public class RoomController {
 
     // 5. Find rooms by room type
     @GetMapping("/type/{roomTypeId}")
-    public List<Room> getRoomsByRoomType(
+    public List<RoomResponse> getRoomsByRoomType(
             @PathVariable Integer roomTypeId) {
         return roomService.getRoomsByRoomType(roomTypeId);
     }
 
     // 6. Find rooms by availability
     @GetMapping("/availability/{isAvailable}")
-    public List<Room> getRoomsByAvailability(
+    public List<RoomResponse> getRoomsByAvailability(
             @PathVariable Boolean isAvailable) {
         return roomService.getRoomsByAvailability(isAvailable);
     }
 
     // 7. Find room by room number
     @GetMapping("/number/{roomNumber}")
-    public Room getRoomByRoomNumber(
+    public RoomResponse getRoomByRoomNumber(
             @PathVariable Integer roomNumber) {
         return roomService.getRoomByRoomNumber(roomNumber);
     }

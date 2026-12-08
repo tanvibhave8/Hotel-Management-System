@@ -26,17 +26,9 @@ public class RoomService {
         this.reservationService = reservationService;
     }
 
-    // 1. Get all rooms
-    public List<Room> getAllRooms() {
-        return roomRepository.findAll();
-    }
-
-    // 2. Get room by ID without displaying ID
-    public RoomResponse getRoomById(Integer roomId) {
-        Room room = roomRepository.findById(roomId)
-                .orElseThrow(() ->
-                        new RuntimeException("Room not found"));
-
+    // Reusable method: converts Room into RoomResponse
+    // Room ID is not included in RoomResponse
+    private RoomResponse convertToResponse(Room room) {
         return new RoomResponse(
                 room.getRoomNumber(),
                 room.getRoomTypeId(),
@@ -44,13 +36,32 @@ public class RoomService {
         );
     }
 
-    // 3. Add new room
-    public Room addRoom(Room room) {
-        return roomRepository.save(room);
+    // 1. Get all rooms
+    public List<RoomResponse> getAllRooms() {
+        return roomRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
     }
 
-    // 4. Update existing room without displaying ID
-    public RoomResponse updateRoom(Integer roomId, Room updatedRoom) {
+    // 2. Get room by ID
+    public RoomResponse getRoomById(Integer roomId) {
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() ->
+                        new RuntimeException("Room not found"));
+
+        return convertToResponse(room);
+    }
+
+    // 3. Add new room
+    public RoomResponse addRoom(Room room) {
+        Room savedRoom = roomRepository.save(room);
+        return convertToResponse(savedRoom);
+    }
+
+    // 4. Update existing room
+    public RoomResponse updateRoom(
+            Integer roomId, Room updatedRoom) {
 
         Room existingRoom = roomRepository.findById(roomId)
                 .orElseThrow(() ->
@@ -62,38 +73,44 @@ public class RoomService {
 
         Room savedRoom = roomRepository.save(existingRoom);
 
-        return new RoomResponse(
-                savedRoom.getRoomNumber(),
-                savedRoom.getRoomTypeId(),
-                savedRoom.getIsAvailable()
-        );
+        return convertToResponse(savedRoom);
     }
 
     // 5. Find rooms by room type
-    public List<Room> getRoomsByRoomType(Integer roomTypeId) {
-        return roomRepository.findByRoomTypeId(roomTypeId);
+    public List<RoomResponse> getRoomsByRoomType(Integer roomTypeId) {
+        return roomRepository.findByRoomTypeId(roomTypeId)
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
     }
 
     // 6. Find rooms by availability
-    public List<Room> getRoomsByAvailability(Boolean isAvailable) {
-        return roomRepository.findByIsAvailable(isAvailable);
+    public List<RoomResponse> getRoomsByAvailability(Boolean isAvailable) {
+        return roomRepository.findByIsAvailable(isAvailable)
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
     }
 
     // 7. Find room by room number
-    public Room getRoomByRoomNumber(Integer roomNumber) {
-        return roomRepository.findByRoomNumber(roomNumber);
+    public RoomResponse getRoomByRoomNumber(Integer roomNumber) {
+        Room room = roomRepository.findByRoomNumber(roomNumber);
+
+        if (room == null) {
+            throw new RuntimeException("Room not found");
+        }
+
+        return convertToResponse(room);
     }
 
-    // 8. Get rooms with pagination without displaying Room ID
-    public Page<RoomResponse> getRoomsWithPagination(int page, int size) {
+    // 8. Get rooms with pagination
+    public Page<RoomResponse> getRoomsWithPagination(
+            int page, int size) {
+
         Pageable pageable = PageRequest.of(page, size);
 
         return roomRepository.findAll(pageable)
-                .map(room -> new RoomResponse(
-                        room.getRoomNumber(),
-                        room.getRoomTypeId(),
-                        room.getIsAvailable()
-                ));
+                .map(this::convertToResponse);
     }
 
     // 9. Get room details with booking history
