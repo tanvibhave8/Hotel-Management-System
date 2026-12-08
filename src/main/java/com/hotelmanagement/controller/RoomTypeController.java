@@ -1,11 +1,14 @@
 
 package com.hotelmanagement.controller;
 
-import com.hotelmanagement.entity.RoomType;
+import com.hotelmanagement.dto.HotelResponse;
 import com.hotelmanagement.dto.RoomTypeResponse;
+import com.hotelmanagement.entity.RoomType;
+import com.hotelmanagement.service.HotelService;
 import com.hotelmanagement.service.RoomTypeService;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,15 +16,20 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/room-types")
+@RequestMapping("/api")
 @CrossOrigin(origins = "*")
+@RequiredArgsConstructor
 public class RoomTypeController {
 
-    @Autowired
-    private RoomTypeService roomTypeService;
+    private final RoomTypeService roomTypeService;
+    private final HotelService hotelService;
+
+    // ==============================
+    // ROOM TYPE APIs
+    // ==============================
 
     // Get all room types
-    @GetMapping
+    @GetMapping("/room-types")
     public ResponseEntity<List<RoomTypeResponse>> getAllRoomTypes() {
 
         List<RoomTypeResponse> response =
@@ -29,7 +37,6 @@ public class RoomTypeController {
                         .stream()
                         .map(roomType -> {
                             RoomTypeResponse dto = new RoomTypeResponse();
-//                            dto.setRoomTypeId(roomType.getRoomTypeId());
 
                             dto.setTypeName(roomType.getTypeName());
                             dto.setDescription(roomType.getDescription());
@@ -44,7 +51,7 @@ public class RoomTypeController {
     }
 
     // Add room type
-    @PostMapping("/add")
+    @PostMapping("/room-types/add")
     public ResponseEntity<RoomTypeResponse> createRoomType(
             @RequestBody RoomType roomType) {
 
@@ -61,7 +68,7 @@ public class RoomTypeController {
     }
 
     // Update room type
-    @PutMapping("/{id}")
+    @PutMapping("/room-types/{id}")
     public ResponseEntity<RoomTypeResponse> updateRoomType(
             @PathVariable Integer id,
             @RequestBody RoomType roomType) {
@@ -76,5 +83,21 @@ public class RoomTypeController {
         dto.setPricePerNight(updated.getPricePerNight());
 
         return ResponseEntity.ok(dto);
+    }
+
+    // ==============================
+    // HOTEL APIs
+    // ==============================
+
+    // Get all hotels
+    @GetMapping("/hotels")
+    public ResponseEntity<List<HotelResponse>> getAllHotels(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        return ResponseEntity.ok(
+                hotelService.getAllHotels(keyword, page, size)
+        );
     }
 }
