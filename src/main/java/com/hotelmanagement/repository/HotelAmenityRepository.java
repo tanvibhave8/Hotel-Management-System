@@ -1,17 +1,16 @@
-
 package com.hotelmanagement.repository;
 
-import java.util.List;
+import com.hotelmanagement.entity.HotelAmenity;
+import com.hotelmanagement.entity.HotelAmenity.HotelAmenityKey;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.hotelmanagement.entity.HotelAmenity;
-import com.hotelmanagement.entity.HotelAmenityId;
+import java.util.List;
 
 @Repository
 public interface HotelAmenityRepository
-        extends JpaRepository<HotelAmenity, HotelAmenityId> {
+        extends JpaRepository<HotelAmenity, HotelAmenityKey> {
 
-    List<HotelAmenity> findByAmenity_AmenityId(Integer amenityId);
+    List<HotelAmenity> findByHotelId(Integer hotelId);
 }

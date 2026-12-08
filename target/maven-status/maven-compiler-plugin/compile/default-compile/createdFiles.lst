@@ -1,0 +1,9 @@
+com\hotelmanagement\config\SecurityConfig.class
+com\hotelmanagement\HotelManagementApplication.class
+com\hotelmanagement\repository\HotelRepository.class
+com\hotelmanagement\entity\Hotel.class
+com\hotelmanagement\dto\HotelUpdateRequest.class
+com\hotelmanagement\dto\HotelResponse.class
+com\hotelmanagement\controller\HotelController.class
+com\hotelmanagement\dto\HotelRequest.class
+com\hotelmanagement\service\HotelService.class
