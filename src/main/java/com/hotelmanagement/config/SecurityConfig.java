@@ -11,10 +11,13 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Required so POST and PUT work in Postman & JS fetch
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll() // Allows all endpoints without login
-                );
+                        .anyRequest().permitAll()
+                )
+                .httpBasic(basic -> basic.disable())
+                .formLogin(form -> form.disable());
+
         return http.build();
     }
 }
