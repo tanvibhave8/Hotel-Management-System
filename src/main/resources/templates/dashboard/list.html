@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${module.title}"></title><link rel="stylesheet" th:href="@{/dashboard.css}"></head>
+<body><main>
+<a th:href="@{/}">← Team homepage</a>
+<header class="bar"><h1 th:text="${module.title}"></h1>
+<a class="button" th:href="@{/modules/{slug}/new(slug=${module.slug})}">Add record</a></header>
+<p role="status" th:if="${status}" th:text="${status}"></p>
+<form class="toolbar" method="get" th:action="@{/modules/{slug}(slug=${module.slug})}">
+  <label>Search records <input type="search" name="q" th:value="${q}" maxlength="255"></label>
+  <button>Search</button>
+  <a th:if="${!q.isEmpty()}" th:href="@{/modules/{slug}(slug=${module.slug})}">Clear</a>
+</form>
+<div class="table" th:unless="${results.rows.isEmpty()}"><table>
+<thead><tr><th scope="col">ID</th><th scope="col" th:each="field : ${module.fields}" th:text="${field.label}"></th><th scope="col">Actions</th></tr></thead>
+<tbody><tr th:each="row : ${results.rows}" data-record>
+<td><a data-detail th:href="@{/modules/{slug}/{id}(slug=${module.slug},id=${row.get(module.id)})}" th:text="${row.get(module.id)}"></a></td>
+<td th:each="field : ${module.fields}" th:text="${row.get(field.name) != null ? row.get(field.name) : '—'}"></td>
+<td><a th:href="@{/modules/{slug}/{id}/edit(slug=${module.slug},id=${row.get(module.id)})}">Edit</a></td>
+</tr></tbody></table></div>
+<p th:if="${results.rows.isEmpty()}">No matching records.</p>
+<nav class="toolbar pagination" aria-label="Pagination">
+<a th:if="${results.page > 1}" th:href="@{/modules/{slug}(slug=${module.slug},q=${q},page=${results.page - 1})}">Previous</a>
+<span th:text="|Page ${results.page} of ${results.pages} · ${results.count} records|"></span>
+<a th:if="${results.page < results.pages}" th:href="@{/modules/{slug}(slug=${module.slug},q=${q},page=${results.page + 1})}">Next</a>
+</nav>
+</main><script th:src="@{/dashboard.js}"></script></body></html>
