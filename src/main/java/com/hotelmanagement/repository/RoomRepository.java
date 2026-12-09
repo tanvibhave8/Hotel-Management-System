@@ -1,4 +1,7 @@
 package com.hotelmanagement.repository;
 
-public class RoomRepository {
+import com.hotelmanagement.entity.Room;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface RoomRepository extends JpaRepository<Room, Integer> {
 }

@@ -1,4 +1,9 @@
 package com.hotelmanagement.repository;
 
-public class ReviewRepository {
+import com.hotelmanagement.entity.Review;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface ReviewRepository extends JpaRepository<Review, Integer> {
+    List<Review> findByReservation_ReservationId(Integer reservationId);
 }
