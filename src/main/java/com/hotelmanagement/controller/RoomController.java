@@ -2,11 +2,11 @@
 package com.hotelmanagement.controller;
 
 import com.hotelmanagement.dto.RoomResponse;
-import com.hotelmanagement.dto.RoomDetailsResponse;
 import com.hotelmanagement.entity.Room;
 import com.hotelmanagement.service.RoomService;
-import org.springframework.web.bind.annotation.*;
+
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,7 +27,7 @@ public class RoomController {
         return roomService.getAllRooms();
     }
 
-    // 2. Search room by ID
+    // 2. Get room by ID
     @GetMapping("/{roomId}")
     public RoomResponse getRoomById(
             @PathVariable Integer roomId) {
@@ -40,7 +40,7 @@ public class RoomController {
         return roomService.addRoom(room);
     }
 
-    // 4. Update room
+    // 4. Update existing room
     @PutMapping("/{roomId}")
     public RoomResponse updateRoom(
             @PathVariable Integer roomId,
@@ -62,9 +62,9 @@ public class RoomController {
         return roomService.getRoomsByAvailability(isAvailable);
     }
 
-    // 7. Find room by room number
+    // 7. Find rooms by room number
     @GetMapping("/number/{roomNumber}")
-    public RoomResponse getRoomByRoomNumber(
+    public List<RoomResponse> getRoomByRoomNumber(
             @PathVariable Integer roomNumber) {
         return roomService.getRoomByRoomNumber(roomNumber);
     }
@@ -75,12 +75,5 @@ public class RoomController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         return roomService.getRoomsWithPagination(page, size);
-    }
-
-    // 9. Get room details with booking history
-    @GetMapping("/details/{roomId}")
-    public RoomDetailsResponse getRoomDetails(
-            @PathVariable Integer roomId) {
-        return roomService.getRoomDetails(roomId);
     }
 }
