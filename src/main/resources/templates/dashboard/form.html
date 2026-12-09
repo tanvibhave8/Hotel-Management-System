@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${id == null ? 'Add record' : 'Edit record'}"></title><link rel="stylesheet" th:href="@{/dashboard.css}"></head>
+<body><main>
+<a th:href="@{/modules/{slug}(slug=${module.slug})}" th:text="|← ${module.title}|"></a>
+<h1 th:text="${id == null ? 'Add record' : 'Edit record #' + id}"></h1>
+<p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+<form class="record-form" method="post"
+      th:action="${id == null} ? @{/modules/{slug}/new(slug=${module.slug})} : @{/modules/{slug}/{id}/edit(slug=${module.slug},id=${id})}">
+<div th:each="field : ${module.fields}" th:with="value=${values.get(field.name)}">
+<label th:for="${field.name}" th:text="${field.label}"></label>
+<div th:switch="${field.type}">
+  <textarea th:case="'textarea'" th:id="${field.name}" th:name="${field.name}"
+            th:maxlength="${field.maxLength}" th:text="${value}" rows="4"></textarea>
+  <select th:case="'reference'" th:id="${field.name}" th:name="${field.name}" required>
+    <option value="">Choose a record</option>
+    <option th:each="option : ${options.get(field.name)}" th:value="${option.get('option_id')}"
+            th:selected="${#strings.toString(value) == #strings.toString(option.get('option_id'))}"
+            th:text="|${option.get('option_label')} (#${option.get('option_id')})|"></option>
+  </select>
+  <select th:case="'boolean'" th:id="${field.name}" th:name="${field.name}" required>
+    <option value="">Choose availability</option>
+    <option value="true" th:selected="${#strings.toString(value) == 'true' || #strings.toString(value) == '1'}">Yes</option>
+    <option value="false" th:selected="${#strings.toString(value) == 'false' || #strings.toString(value) == '0'}">No</option>
+  </select>
+  <input th:case="*" th:id="${field.name}" th:name="${field.name}" th:value="${value}" th:required="${field.required}"
+         th:type="${field.type == 'decimal' ? 'number' : field.type}"
+         th:attr="maxlength=${field.maxLength > 0 ? field.maxLength : null},
+                  min=${field.type == 'number' ? 1 : (field.type == 'decimal' ? 0 : null)},
+                  step=${field.type == 'decimal' ? '0.01' : null}">
+</div>
+</div>
+<button>Save record</button>
+</form>
+</main></body></html>

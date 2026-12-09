@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="|${module.title} · #${id}|"></title><link rel="stylesheet" th:href="@{/dashboard.css}"></head>
+<body><main>
+<a th:href="@{/modules/{slug}(slug=${module.slug})}" th:text="|← ${module.title}|"></a>
+<header class="bar"><h1 th:text="|${module.title} · #${id}|"></h1>
+<a class="button" th:href="@{/modules/{slug}/{id}/edit(slug=${module.slug},id=${id})}">Edit record</a></header>
+<p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+<dl class="facts">
+<div th:each="field : ${module.fields}"><dt th:text="${field.label}"></dt>
+<dd th:text="${row.get(field.name) != null ? row.get(field.name) : '—'}"></dd></div>
+</dl>
+<section th:each="group : ${groups}">
+<h2 th:text="${group.title}"></h2>
+<p th:if="${group.rows.isEmpty()}">No linked records.</p>
+<div class="table" th:unless="${group.rows.isEmpty()}"><table>
+<thead><tr><th scope="col" th:each="key : ${group.rows[0].keySet()}" th:text="${#strings.replace(#strings.toLowerCase(key), '_', ' ')}"></th></tr></thead>
+<tbody><tr th:each="linked : ${group.rows}"><td th:each="value : ${linked.values()}" th:text="${value != null ? value : '—'}"></td></tr></tbody>
+</table></div>
+</section>
+<form method="post" th:action="@{/modules/{slug}/{id}/delete(slug=${module.slug},id=${id})}" data-confirm-delete>
+<button class="danger">Delete record</button></form>
+</main><script th:src="@{/dashboard.js}"></script></body></html>

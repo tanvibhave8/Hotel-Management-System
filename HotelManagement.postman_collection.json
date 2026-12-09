@@ -1,0 +1,618 @@
+{
+    "info":  {
+                 "name":  "Hotel Management Backend",
+                 "description":  "Set apiToken once under collection Variables. The collection pre-request script sends X-Hotel-Token on every request. Use only newly created test records for writes.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "auth":  {
+                 "type":  "noauth"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:8080"
+                     },
+                     {
+                         "key":  "apiToken",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "hotelId",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "testHotelId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "roomTypeId",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "testRoomTypeId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "roomId",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "testRoomId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "reservationId",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "testReservationId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "amenityId",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "testAmenityId",
+                         "value":  ""
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "List modules",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/records",
+                                     "description":  "Checks the API token and returns all five modules."
+                                 }
+                 },
+                 {
+                     "name":  "Hotels",
+                     "item":  [
+                                  {
+                                      "name":  "List and check Aiven",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/hotels?page=1",
+                                                      "description":  "Reads the first page from the database."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Search and paginate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/hotels?q=Grand\u0026page=1",
+                                                      "description":  "Searches the table. Change q and page to test other results."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "View linked records",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/hotels/{{hotelId}}",
+                                                      "description":  "Shows the selected record and related records."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get form options",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/hotels/options",
+                                                      "description":  "Lists choices for related record fields, if the module has any."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Add test record",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/hotels",
+                                                      "description":  "Creates a temporary record. Use the list/search request to find its hotel_id.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Postman Test Hotel\",\n  \"location\": \"Pune\",\n  \"description\": \"Temporary test record\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update test record",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/hotels/{{testHotelId}}",
+                                                      "description":  "Set testHotelId to the ID of the record you created before sending.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Postman Test Hotel\",\n  \"location\": \"Pune\",\n  \"description\": \"Temporary test record\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete test record",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/hotels/{{testHotelId}}",
+                                                      "description":  "Set testHotelId to the ID of the record you created before sending. Do not use an existing shared record."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Room types",
+                     "item":  [
+                                  {
+                                      "name":  "List and check Aiven",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/room-types?page=1",
+                                                      "description":  "Reads the first page from the database."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Search and paginate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/room-types?q=Suite\u0026page=1",
+                                                      "description":  "Searches the table. Change q and page to test other results."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "View linked records",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/room-types/{{roomTypeId}}",
+                                                      "description":  "Shows the selected record and related records."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get form options",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/room-types/options",
+                                                      "description":  "Lists choices for related record fields, if the module has any."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Add test record",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/room-types",
+                                                      "description":  "Creates a temporary record. Use the list/search request to find its room_type_id.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"type_name\": \"Postman Test Suite\",\n  \"description\": \"Temporary test room type\",\n  \"max_occupancy\": \"2\",\n  \"price_per_night\": \"150.00\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update test record",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/room-types/{{testRoomTypeId}}",
+                                                      "description":  "Set testRoomTypeId to the ID of the record you created before sending.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"type_name\": \"Postman Test Suite\",\n  \"description\": \"Temporary test room type\",\n  \"max_occupancy\": \"2\",\n  \"price_per_night\": \"150.00\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete test record",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/room-types/{{testRoomTypeId}}",
+                                                      "description":  "Set testRoomTypeId to the ID of the record you created before sending. Do not use an existing shared record."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Rooms",
+                     "item":  [
+                                  {
+                                      "name":  "List and check Aiven",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/rooms?page=1",
+                                                      "description":  "Reads the first page from the database."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Search and paginate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/rooms?q=901\u0026page=1",
+                                                      "description":  "Searches the table. Change q and page to test other results."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "View linked records",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/rooms/{{roomId}}",
+                                                      "description":  "Shows the selected record and related records."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get form options",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/rooms/options",
+                                                      "description":  "Lists choices for related record fields, if the module has any."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Add test record",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/rooms",
+                                                      "description":  "Creates a temporary record. Use the list/search request to find its room_id.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"room_number\": \"901\",\n  \"room_type_id\": \"{{roomTypeId}}\",\n  \"is_available\": \"true\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update test record",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/rooms/{{testRoomId}}",
+                                                      "description":  "Set testRoomId to the ID of the record you created before sending.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"room_number\": \"901\",\n  \"room_type_id\": \"{{roomTypeId}}\",\n  \"is_available\": \"true\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete test record",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/rooms/{{testRoomId}}",
+                                                      "description":  "Set testRoomId to the ID of the record you created before sending. Do not use an existing shared record."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Reservations",
+                     "item":  [
+                                  {
+                                      "name":  "List and check Aiven",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/reservations?page=1",
+                                                      "description":  "Reads the first page from the database."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Search and paginate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/reservations?q=John\u0026page=1",
+                                                      "description":  "Searches the table. Change q and page to test other results."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "View linked records",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/reservations/{{reservationId}}",
+                                                      "description":  "Shows the selected record and related records."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get form options",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/reservations/options",
+                                                      "description":  "Lists choices for related record fields, if the module has any."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Add test record",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/reservations",
+                                                      "description":  "Creates a temporary record. Use the list/search request to find its reservation_id.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"guest_name\": \"Postman Test Guest\",\n  \"guest_email\": \"guest@example.com\",\n  \"guest_phone\": \"1234567890\",\n  \"check_in_date\": \"2027-01-10\",\n  \"check_out_date\": \"2027-01-12\",\n  \"room_id\": \"{{roomId}}\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update test record",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/reservations/{{testReservationId}}",
+                                                      "description":  "Set testReservationId to the ID of the record you created before sending.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"guest_name\": \"Postman Test Guest\",\n  \"guest_email\": \"guest@example.com\",\n  \"guest_phone\": \"1234567890\",\n  \"check_in_date\": \"2027-01-10\",\n  \"check_out_date\": \"2027-01-12\",\n  \"room_id\": \"{{roomId}}\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete test record",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/reservations/{{testReservationId}}",
+                                                      "description":  "Set testReservationId to the ID of the record you created before sending. Do not use an existing shared record."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Amenities",
+                     "item":  [
+                                  {
+                                      "name":  "List and check Aiven",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/amenities?page=1",
+                                                      "description":  "Reads the first page from the database."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Search and paginate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/amenities?q=Pool\u0026page=1",
+                                                      "description":  "Searches the table. Change q and page to test other results."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "View linked records",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/amenities/{{amenityId}}",
+                                                      "description":  "Shows the selected record and related records."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get form options",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/amenities/options",
+                                                      "description":  "Lists choices for related record fields, if the module has any."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Add test record",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/amenities",
+                                                      "description":  "Creates a temporary record. Use the list/search request to find its amenity_id.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Postman Test Amenity\",\n  \"description\": \"Temporary test amenity\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update test record",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/amenities/{{testAmenityId}}",
+                                                      "description":  "Set testAmenityId to the ID of the record you created before sending.",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Postman Test Amenity\",\n  \"description\": \"Temporary test amenity\"\n}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               }
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete test record",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/records/amenities/{{testAmenityId}}",
+                                                      "description":  "Set testAmenityId to the ID of the record you created before sending. Do not use an existing shared record."
+                                                  }
+                                  }
+                              ]
+                 }
+             ],
+    "event":  [
+                  {
+                      "script":  {
+                                     "exec":  [
+                                                  "const token = pm.collectionVariables.get(\"apiToken\");",
+                                                  "if (!token || token.length \u003c 24) {",
+                                                  "    throw new Error(\"Set apiToken in Hotel Management Backend \u003e Variables to match HOTEL_API_TOKEN in IntelliJ.\");",
+                                                  "}",
+                                                  "pm.request.headers.upsert({ key: \"X-Hotel-Token\", value: token });"
+                                              ],
+                                     "type":  "text/javascript"
+                                 },
+                      "listen":  "prerequest"
+                  }
+              ]
+}

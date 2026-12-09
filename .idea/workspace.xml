@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ce495448-1dc5-456c-b577-cfd863efe964" name="Changes" comment="updated">
+      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore.local-backup" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/HELP.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/controller/RoomTypeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/controller/RoomTypeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/dto/RoomTypeRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/dto/RoomTypeRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/dto/RoomTypeResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/dto/RoomTypeResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/entity/RoomType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/entity/RoomType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/repository/RoomTypeRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/repository/RoomTypeRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/service/RoomTypeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hotelmanagement/service/RoomTypeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/dependencies.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/dependencies.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/aravi/OneDrive/Desktop/Hotel-Management-System" value="3MvXCSfN2CYfkYTMXOcKPJnhRfe" />
+    </persistenceIdMap>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;GajeAravind&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/tanvibhave8/Hotel-Management-System&quot;,
+    &quot;accountId&quot;: &quot;421950a2-5544-4326-8693-0fe147607f06&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000026319007" />
+      <entry key="S2" value="1.0223593619769216" />
+      <entry key="S5" value="1.943231827554543" />
+      <entry key="S10" value="5.557949641868332" />
+      <entry key="S30" value="16.42345942395013" />
+      <entry key="S60" value="22.411538392090836" />
+      <entry key="M2" value="26.316486946523238" />
+      <entry key="M5" value="29.21933604675338" />
+      <entry key="M10" value="31.304949025367353" />
+      <entry key="M15" value="32.93219051670194" />
+      <entry key="M30" value="37.689239816229815" />
+      <entry key="H1" value="55.71935715813018" />
+      <entry key="H2" value="108.93618112900995" />
+      <entry key="H4" value="200.59535767790152" />
+      <entry key="D1" value="405.70798762149" />
+      <entry key="W1" value="466.7117370091862" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="8.341019446371993E-250" />
+      <entry key="S30" value="9.413266059824745E-84" />
+      <entry key="S60" value="3.0717761887960446E-42" />
+      <entry key="M2" value="1.8124627507299767E-21" />
+      <entry key="M5" value="6.671236124335729E-9" />
+      <entry key="M10" value="1.5459595364559353E-4" />
+      <entry key="M15" value="0.005226815008028537" />
+      <entry key="M30" value="0.20542232285371143" />
+      <entry key="H1" value="1.474552431385807" />
+      <entry key="H2" value="4.681518178621763" />
+      <entry key="H4" value="9.662213045768933" />
+      <entry key="D1" value="20.309068724342694" />
+      <entry key="W1" value="23.425040725833295" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9395227492140118" />
+      <entry key="MS500" value="0.9876008639290796" />
+      <entry key="S2" value="1.018834113035369" />
+      <entry key="S5" value="1.9361328023428555" />
+      <entry key="S10" value="5.544201666793659" />
+      <entry key="S30" value="16.408580716131873" />
+      <entry key="S60" value="22.401215123298847" />
+      <entry key="M2" value="26.310378465593697" />
+      <entry key="M5" value="29.21659784346164" />
+      <entry key="M10" value="31.303602471044645" />
+      <entry key="M15" value="32.936284468252936" />
+      <entry key="M30" value="37.892577700707726" />
+      <entry key="H1" value="57.18827934771402" />
+      <entry key="H2" value="113.60954725169579" />
+      <entry key="H4" value="210.24957266635766" />
+      <entry key="D1" value="426.0143480095754" />
+      <entry key="W1" value="490.1363332925581" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MrPDX5ZWlllj7gSmMpD3u8Gcii" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="ensemble" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.HotelManagementApplication.executor": "Run",
+    "Application.Unnamed.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.HotelManagementApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "deletionFromPopupRequiresConfirmation": "false",
+    "git-widget-placeholder": "#9 on Aravind",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="HotelManagementApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <envs>
+        <env name="HOTEL_API_TOKEN" value="m7Kp4Vx9Qw2Lz8Hr6Tn3Bc5Y" />
+        <env name="DB_HOST" value="hotel-management-db-mayuridashpute9881-147e.l.aivencloud.com" />
+        <env name="DB_NAME" value="hotel" />
+        <env name="DB_PASSWORD" value="AVNS_GigElWUqEjwU5IiYhat" />
+        <env name="DB_PORT" value="14184" />
+        <env name="DB_USERNAME" value="avnadmin" />
+      </envs>
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
+      <option name="INCLUDE_PROVIDED_SCOPE" value="false" />
+      <module name="hotel-management" />
+      <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=split-backend --server.port=8080" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.hotelmanagement.HotelManagementApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Spring Boot.HotelManagementApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ce495448-1dc5-456c-b577-cfd863efe964" name="Changes" comment="" />
+      <created>1796105594141</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796105594141</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="updated" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.sql.SQLSyntaxErrorException" package="java.sql" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
