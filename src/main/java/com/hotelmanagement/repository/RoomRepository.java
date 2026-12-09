@@ -2,18 +2,33 @@
 package com.hotelmanagement.repository;
 
 import com.hotelmanagement.entity.Room;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
+@Repository
 public interface RoomRepository extends JpaRepository<Room, Integer> {
 
-    // Find rooms by room type
-    List<Room> findByRoomTypeId(Integer roomTypeId);
+    Page<Room> findByRoomNumber(
+            Integer roomNumber,
+            Pageable pageable
+    );
 
-    // Find rooms by availability
-    List<Room> findByIsAvailable(Boolean isAvailable);
+    Page<Room> findByRoomTypeId(
+            Integer roomTypeId,
+            Pageable pageable
+    );
 
-    // Find rooms by room number
-    List<Room> findAllByRoomNumber(Integer roomNumber);
+    Page<Room> findByIsAvailable(
+            Boolean isAvailable,
+            Pageable pageable
+    );
+
+    Page<Room> findByRoomTypeIdAndIsAvailable(
+            Integer roomTypeId,
+            Boolean isAvailable,
+            Pageable pageable
+    );
 }
