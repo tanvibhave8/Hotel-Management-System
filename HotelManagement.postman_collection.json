@@ -1,0 +1,1527 @@
+{
+  "info": {
+    "name": "Hotel Management Backend - Verified",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Backend split profile. Set baseUrl to the backend and apiToken to HOTEL_API_TOKEN. Run the read requests first. For a write test run Add test record, then Update test record, then Delete test record. The Add request finds its own newly created ID."
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "apiToken",
+      "value": ""
+    },
+    {
+      "key": "hotelId",
+      "value": "1"
+    },
+    {
+      "key": "testHotelId",
+      "value": ""
+    },
+    {
+      "key": "testHotelValue",
+      "value": ""
+    },
+    {
+      "key": "roomTypeId",
+      "value": "1"
+    },
+    {
+      "key": "testRoomTypeId",
+      "value": ""
+    },
+    {
+      "key": "testRoomTypeValue",
+      "value": ""
+    },
+    {
+      "key": "roomId",
+      "value": "1"
+    },
+    {
+      "key": "testRoomId",
+      "value": ""
+    },
+    {
+      "key": "testRoomValue",
+      "value": ""
+    },
+    {
+      "key": "reservationId",
+      "value": "1"
+    },
+    {
+      "key": "testReservationId",
+      "value": ""
+    },
+    {
+      "key": "testReservationValue",
+      "value": ""
+    },
+    {
+      "key": "amenityId",
+      "value": "1"
+    },
+    {
+      "key": "testAmenityId",
+      "value": ""
+    },
+    {
+      "key": "testAmenityValue",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const token = pm.variables.get(\"apiToken\");",
+          "if (!token || token.length < 24) throw new Error(\"Set apiToken in this collection’s Variables tab to the exact HOTEL_API_TOKEN in IntelliJ.\");",
+          "pm.request.headers.upsert({ key: \"X-Hotel-Token\", value: token });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "List modules",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Hotel-Token",
+            "value": "{{apiToken}}",
+            "type": "text"
+          }
+        ],
+        "url": "{{baseUrl}}/records",
+        "description": "Checks the backend profile, URL and token. Returns five module definitions."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hotels",
+      "item": [
+        {
+          "name": "List and check database",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/hotels?page=1",
+            "description": "Reads page 1 from the database."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search and paginate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/hotels?q=&page=2",
+            "description": "Set q to a word or ID and page to the page number."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View linked records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/hotels/{{hotelId}}",
+            "description": "Uses a record ID from the list. Set the corresponding ID variable if the sample ID does not exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get form options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/hotels/options",
+            "description": "Find valid room type or room IDs for forms that reference another table."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add test record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/hotels",
+            "description": "Creates a uniquely identified test record and saves its generated ID for Update and Delete. For rooms and reservations use valid roomTypeId and roomId values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{testHotelValue}}\",\n  \"location\": \"Pune\",\n  \"description\": \"Created by Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"testHotelId\", \"\");",
+                  "pm.collectionVariables.set(\"testHotelValue\", \"Postman \" + pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const marker = pm.collectionVariables.get(\"testHotelValue\");",
+                  "  const url = pm.variables.get(\"baseUrl\").replace(/\\/$/, \"\") + \"/records/hotels?q=\" + encodeURIComponent(marker);",
+                  "  pm.sendRequest({url, method: \"GET\", header: {\"X-Hotel-Token\": pm.variables.get(\"apiToken\")}}, (error, result) => {",
+                  "    pm.test(\"Find the newly created test ID\", () => {",
+                  "      pm.expect(error).to.equal(null);",
+                  "      pm.expect(result.code).to.equal(200);",
+                  "      const rows = result.json().rows.filter(row => String(row.name) === marker);",
+                  "      pm.expect(rows).to.have.lengthOf(1);",
+                  "      pm.collectionVariables.set(\"testHotelId\", String(rows[0].hotel_id));",
+                  "    });",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update test record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/hotels/{{testHotelId}}",
+            "description": "Updates the test record created in this folder.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{testHotelValue}}\",\n  \"location\": \"Pune\",\n  \"description\": \"Updated by Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testHotelId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Hotels first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete test record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/hotels/{{testHotelId}}",
+            "description": "Cleans up the test record created in this folder."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testHotelId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Hotels first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) pm.collectionVariables.set(\"testHotelId\", \"\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Room types",
+      "item": [
+        {
+          "name": "List and check database",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/room-types?page=1",
+            "description": "Reads page 1 from the database."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search and paginate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/room-types?q=&page=2",
+            "description": "Set q to a word or ID and page to the page number."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View linked records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/room-types/{{roomTypeId}}",
+            "description": "Uses a record ID from the list. Set the corresponding ID variable if the sample ID does not exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get form options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/room-types/options",
+            "description": "Find valid room type or room IDs for forms that reference another table."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add test record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/room-types",
+            "description": "Creates a uniquely identified test record and saves its generated ID for Update and Delete. For rooms and reservations use valid roomTypeId and roomId values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type_name\": \"{{testRoomTypeValue}}\",\n  \"description\": \"Created by Postman\",\n  \"max_occupancy\": \"2\",\n  \"price_per_night\": \"150.00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"testRoomTypeId\", \"\");",
+                  "pm.collectionVariables.set(\"testRoomTypeValue\", \"Postman \" + pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const marker = pm.collectionVariables.get(\"testRoomTypeValue\");",
+                  "  const url = pm.variables.get(\"baseUrl\").replace(/\\/$/, \"\") + \"/records/room-types?q=\" + encodeURIComponent(marker);",
+                  "  pm.sendRequest({url, method: \"GET\", header: {\"X-Hotel-Token\": pm.variables.get(\"apiToken\")}}, (error, result) => {",
+                  "    pm.test(\"Find the newly created test ID\", () => {",
+                  "      pm.expect(error).to.equal(null);",
+                  "      pm.expect(result.code).to.equal(200);",
+                  "      const rows = result.json().rows.filter(row => String(row.type_name) === marker);",
+                  "      pm.expect(rows).to.have.lengthOf(1);",
+                  "      pm.collectionVariables.set(\"testRoomTypeId\", String(rows[0].room_type_id));",
+                  "    });",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update test record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/room-types/{{testRoomTypeId}}",
+            "description": "Updates the test record created in this folder.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type_name\": \"{{testRoomTypeValue}}\",\n  \"description\": \"Created by Postman\",\n  \"max_occupancy\": \"2\",\n  \"price_per_night\": \"175.00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testRoomTypeId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Room types first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete test record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/room-types/{{testRoomTypeId}}",
+            "description": "Cleans up the test record created in this folder."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testRoomTypeId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Room types first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) pm.collectionVariables.set(\"testRoomTypeId\", \"\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rooms",
+      "item": [
+        {
+          "name": "List and check database",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/rooms?page=1",
+            "description": "Reads page 1 from the database."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search and paginate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/rooms?q=&page=2",
+            "description": "Set q to a word or ID and page to the page number."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View linked records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/rooms/{{roomId}}",
+            "description": "Uses a record ID from the list. Set the corresponding ID variable if the sample ID does not exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get form options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/rooms/options",
+            "description": "Find valid room type or room IDs for forms that reference another table."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add test record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/rooms",
+            "description": "Creates a uniquely identified test record and saves its generated ID for Update and Delete. For rooms and reservations use valid roomTypeId and roomId values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"room_number\": \"{{testRoomValue}}\",\n  \"room_type_id\": \"{{roomTypeId}}\",\n  \"is_available\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"testRoomId\", \"\");",
+                  "pm.collectionVariables.set(\"testRoomValue\", String(1000000000 + Math.floor(Math.random() * 1000000000)));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const marker = pm.collectionVariables.get(\"testRoomValue\");",
+                  "  const url = pm.variables.get(\"baseUrl\").replace(/\\/$/, \"\") + \"/records/rooms?q=\" + encodeURIComponent(marker);",
+                  "  pm.sendRequest({url, method: \"GET\", header: {\"X-Hotel-Token\": pm.variables.get(\"apiToken\")}}, (error, result) => {",
+                  "    pm.test(\"Find the newly created test ID\", () => {",
+                  "      pm.expect(error).to.equal(null);",
+                  "      pm.expect(result.code).to.equal(200);",
+                  "      const rows = result.json().rows.filter(row => String(row.room_number) === marker);",
+                  "      pm.expect(rows).to.have.lengthOf(1);",
+                  "      pm.collectionVariables.set(\"testRoomId\", String(rows[0].room_id));",
+                  "    });",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update test record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/rooms/{{testRoomId}}",
+            "description": "Updates the test record created in this folder.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"room_number\": \"{{testRoomValue}}\",\n  \"room_type_id\": \"{{roomTypeId}}\",\n  \"is_available\": \"false\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testRoomId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Rooms first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete test record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/rooms/{{testRoomId}}",
+            "description": "Cleans up the test record created in this folder."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testRoomId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Rooms first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) pm.collectionVariables.set(\"testRoomId\", \"\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reservations",
+      "item": [
+        {
+          "name": "List and check database",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/reservations?page=1",
+            "description": "Reads page 1 from the database."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search and paginate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/reservations?q=&page=2",
+            "description": "Set q to a word or ID and page to the page number."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View linked records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/reservations/{{reservationId}}",
+            "description": "Uses a record ID from the list. Set the corresponding ID variable if the sample ID does not exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get form options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/reservations/options",
+            "description": "Find valid room type or room IDs for forms that reference another table."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add test record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/reservations",
+            "description": "Creates a uniquely identified test record and saves its generated ID for Update and Delete. For rooms and reservations use valid roomTypeId and roomId values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guest_name\": \"{{testReservationValue}}\",\n  \"guest_email\": \"test@example.com\",\n  \"guest_phone\": \"\",\n  \"check_in_date\": \"2027-01-10\",\n  \"check_out_date\": \"2027-01-12\",\n  \"room_id\": \"{{roomId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"testReservationId\", \"\");",
+                  "pm.collectionVariables.set(\"testReservationValue\", \"Postman \" + pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const marker = pm.collectionVariables.get(\"testReservationValue\");",
+                  "  const url = pm.variables.get(\"baseUrl\").replace(/\\/$/, \"\") + \"/records/reservations?q=\" + encodeURIComponent(marker);",
+                  "  pm.sendRequest({url, method: \"GET\", header: {\"X-Hotel-Token\": pm.variables.get(\"apiToken\")}}, (error, result) => {",
+                  "    pm.test(\"Find the newly created test ID\", () => {",
+                  "      pm.expect(error).to.equal(null);",
+                  "      pm.expect(result.code).to.equal(200);",
+                  "      const rows = result.json().rows.filter(row => String(row.guest_name) === marker);",
+                  "      pm.expect(rows).to.have.lengthOf(1);",
+                  "      pm.collectionVariables.set(\"testReservationId\", String(rows[0].reservation_id));",
+                  "    });",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update test record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/reservations/{{testReservationId}}",
+            "description": "Updates the test record created in this folder.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guest_name\": \"{{testReservationValue}}\",\n  \"guest_email\": \"test@example.com\",\n  \"guest_phone\": \"\",\n  \"check_in_date\": \"2027-01-10\",\n  \"check_out_date\": \"2027-01-13\",\n  \"room_id\": \"{{roomId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testReservationId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Reservations first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete test record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/reservations/{{testReservationId}}",
+            "description": "Cleans up the test record created in this folder."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testReservationId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Reservations first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) pm.collectionVariables.set(\"testReservationId\", \"\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Amenities",
+      "item": [
+        {
+          "name": "List and check database",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/amenities?page=1",
+            "description": "Reads page 1 from the database."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search and paginate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/amenities?q=&page=2",
+            "description": "Set q to a word or ID and page to the page number."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View linked records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/amenities/{{amenityId}}",
+            "description": "Uses a record ID from the list. Set the corresponding ID variable if the sample ID does not exist."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get form options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/amenities/options",
+            "description": "Find valid room type or room IDs for forms that reference another table."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add test record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/amenities",
+            "description": "Creates a uniquely identified test record and saves its generated ID for Update and Delete. For rooms and reservations use valid roomTypeId and roomId values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{testAmenityValue}}\",\n  \"description\": \"Created by Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"testAmenityId\", \"\");",
+                  "pm.collectionVariables.set(\"testAmenityValue\", \"Postman \" + pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const marker = pm.collectionVariables.get(\"testAmenityValue\");",
+                  "  const url = pm.variables.get(\"baseUrl\").replace(/\\/$/, \"\") + \"/records/amenities?q=\" + encodeURIComponent(marker);",
+                  "  pm.sendRequest({url, method: \"GET\", header: {\"X-Hotel-Token\": pm.variables.get(\"apiToken\")}}, (error, result) => {",
+                  "    pm.test(\"Find the newly created test ID\", () => {",
+                  "      pm.expect(error).to.equal(null);",
+                  "      pm.expect(result.code).to.equal(200);",
+                  "      const rows = result.json().rows.filter(row => String(row.name) === marker);",
+                  "      pm.expect(rows).to.have.lengthOf(1);",
+                  "      pm.collectionVariables.set(\"testAmenityId\", String(rows[0].amenity_id));",
+                  "    });",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update test record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/amenities/{{testAmenityId}}",
+            "description": "Updates the test record created in this folder.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{testAmenityValue}}\",\n  \"description\": \"Updated by Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testAmenityId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Amenities first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete test record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Hotel-Token",
+                "value": "{{apiToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/records/amenities/{{testAmenityId}}",
+            "description": "Cleans up the test record created in this folder."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!/^[1-9][0-9]*$/.test(pm.collectionVariables.get(\"testAmenityId\") || \"\")) {",
+                  "    throw new Error(\"Run Add test record in Amenities first.\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) pm.collectionVariables.set(\"testAmenityId\", \"\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

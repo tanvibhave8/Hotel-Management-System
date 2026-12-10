@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Management System</title><link rel="stylesheet" th:href="@{/dashboard.css}"></head>
+<body>
+<main>
+<header class="hero"><h1>Hotel Management System</h1><p>Select a team member to open their module.</p></header>
+<div class="team">
+  <a class="card" th:each="item : ${modules}" th:href="@{/modules/{slug}(slug=${item.slug})}">
+    <span class="portrait">
+      <span th:text="${item.initials}" aria-hidden="true"></span>
+      <img th:src="@{/team/{slug}.jpg(slug=${item.slug})}" alt="" onerror="this.remove()">
+    </span>
+    <strong th:text="${item.member}"></strong>
+    <span th:text="${item.title}"></span>
+  </a>
+</div>
+</main>
+</body></html>
